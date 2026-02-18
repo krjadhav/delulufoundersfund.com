@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delulu Founders Fund — We invest in the inevitable.</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elevated: #111111;
+    --bg-card: #161616;
+    --border: #222222;
+    --border-hover: #333333;
+    --text-primary: #e8e4df;
+    --text-secondary: #8a8580;
+    --text-muted: #5a5550;
+    --accent: #c9ff57;
+    --accent-dim: #a3cc46;
+    --accent-glow: rgba(201, 255, 87, 0.08);
+    --red: #ff6b6b;
+    --serif: 'EB Garamond', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,10,0.8);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .nav-cta {
+    background: var(--accent) !important;
+    color: var(--bg) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* --- HERO --- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(201,255,87,0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .stat-item h3 {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .stat-item p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+  }
+
+  /* --- SECTIONS --- */
+  section {
+    padding: 8rem 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-number {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 4rem;
+  }
+
+  /* --- THESIS --- */
+  .thesis-section {
+    background: var(--bg-elevated);
+  }
+
+  .thesis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .thesis-card {
+    background: var(--bg-elevated);
+    padding: 2.5rem;
+    transition: background 0.3s ease;
+    position: relative;
+  }
+
+  .thesis-card:hover {
+    background: var(--bg-card);
+  }
+
+  .thesis-card::before {
+    content: attr(data-num);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
+  .thesis-card h4 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .thesis-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* --- PORTFOLIO --- */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .portfolio-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .portfolio-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .portfolio-card:hover::after { transform: scaleX(1); }
+
+  .portfolio-stage {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .portfolio-card h4 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .portfolio-tagline {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .portfolio-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .portfolio-tags span {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--border);
+    letter-spacing: 0.05em;
+  }
+
+  /* --- MARKET MAP --- */
+  .market-section { background: var(--bg-elevated); }
+
+  .market-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .market-layer {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .market-layer:last-child { border-bottom: none; }
+  .market-layer:hover { background: rgba(201,255,87,0.02); }
+
+  .market-layer-label {
+    padding: 1.5rem 2rem;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .market-layer-content {
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .market-chip {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    font-weight: 300;
+    transition: all 0.2s;
+  }
+  .market-chip:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  /* --- ANTI-PORTFOLIO --- */
+  .anti-portfolio-list {
+    max-width: 700px;
+  }
+
+  .anti-item {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .anti-item h4 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
+
+  .anti-item p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .anti-status {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgba(255,107,107,0.2);
+  }
+
+  /* --- TEAM --- */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .team-card {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+  }
+
+  .team-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .team-card h4 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .team-role {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .team-bio {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* --- MANIFESTO --- */
+  .manifesto-section { background: var(--bg-elevated); }
+
+  .manifesto-text {
+    max-width: 640px;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    line-height: 1.7;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+
+  .manifesto-text em {
+    color: var(--text-primary);
+    font-style: italic;
+  }
+
+  .manifesto-text .accent {
+    color: var(--accent);
+  }
+
+  .manifesto-sig {
+    margin-top: 3rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* --- CTA --- */
+  .cta-section {
+    text-align: center;
+    padding: 10rem 3rem;
+    position: relative;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,255,87,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section .section-title {
+    max-width: 100%;
+    margin: 0 auto 1.5rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.85rem 2.5rem;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 0.85rem 2.5rem;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-secondary:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+
+  /* --- FOOTER --- */
+  footer {
+    padding: 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-right {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-right a {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .footer-right a:hover { color: var(--text-secondary); }
+
+  /* --- TICKER --- */
+  .ticker-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    background: var(--bg-elevated);
+  }
+
+  .ticker {
+    display: flex;
+    animation: ticker 40s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0 3rem;
+    flex-shrink: 0;
+  }
+
+  .ticker-item .dot {
+    color: var(--accent);
+    margin-right: 1rem;
+  }
+
+  /* --- ANIMATIONS --- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- DISCLAIMER --- */
+  .disclaimer-bar {
+    background: rgba(201,255,87,0.05);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 3rem;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  .disclaimer-bar span { color: var(--accent); }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+    .market-layer { grid-template-columns: 1fr; }
+    .market-layer-label { border-right: none; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; }
+    .market-layer-content { padding: 1rem 1.5rem; }
+    .anti-item { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- DISCLAIMER BAR -->
+<div class="disclaimer-bar">
+  <span>⚠</span> THIS IS SATIRICAL. We do not actually manage a fund. But honestly, someone probably should. <span>⚠</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">delulu<span>founders</span>fund</a>
+  <div class="nav-links">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#thesis">Thesis</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#market">Market Stack</a>
+    <a href="#anti">Anti-Portfolio</a>
+    <a href="#team">Team</a>
+    <a href="#pitch" class="nav-cta">Pitch Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>We invest in the <em>inevitable collapse</em> of humanity.</h1>
+  <p class="hero-sub">
+    Delulu Founders Fund backs companies building infrastructure for a world where status replaced reproduction, the dating market broke, and a generation of men and women optimized themselves into extinction.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <h3>$690T</h3>
+      <p>Fund I — Raised in loneliness</p>
+    </div>
+    <div class="stat-item">
+      <h3>0.7</h3>
+      <p>South Korea's TFR (our north star)</p>
+    </div>
+    <div class="stat-item">
+      <h3>∞</h3>
+      <p>TAM (literally everyone is lonely)</p>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item"><span class="dot">●</span> FERTILITY RATE BELOW REPLACEMENT IN 83 COUNTRIES</div>
+    <div class="ticker-item"><span class="dot">●</span> 63% OF YOUNG MEN REPORT NO ROMANTIC PARTNER</div>
+    <div class="ticker-item"><span class="dot">●</span> AI GIRLFRIEND APPS GROWING 300% YOY</div>
+    <div class="ticker-item"><span class="dot">●</span> MEDIAN AGE OF FIRST MARRIAGE: 31 AND CLIMBING</div>
+    <div class="ticker-item"><span class="dot">●</span> "HUSTLE CULTURE" GOOGLE SEARCHES UP 4200% SINCE 2015</div>
+    <div class="ticker-item"><span class="dot">●</span> $47B SPENT ON DATING APPS WITH DECLINING MATCH RATES</div>
+    <div class="ticker-item"><span class="dot">●</span> SOUTH KOREA BUDGET FOR DATING SUBSIDIES: $72B</div>
+    <div class="ticker-item"><span class="dot">●</span> EGG FREEZING UP 800% IN THE LAST DECADE</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item"><span class="dot">●</span> FERTILITY RATE BELOW REPLACEMENT IN 83 COUNTRIES</div>
+    <div class="ticker-item"><span class="dot">●</span> 63% OF YOUNG MEN REPORT NO ROMANTIC PARTNER</div>
+    <div class="ticker-item"><span class="dot">●</span> AI GIRLFRIEND APPS GROWING 300% YOY</div>
+    <div class="ticker-item"><span class="dot">●</span> MEDIAN AGE OF FIRST MARRIAGE: 31 AND CLIMBING</div>
+    <div class="ticker-item"><span class="dot">●</span> "HUSTLE CULTURE" GOOGLE SEARCHES UP 4200% SINCE 2015</div>
+    <div class="ticker-item"><span class="dot">●</span> $47B SPENT ON DATING APPS WITH DECLINING MATCH RATES</div>
+    <div class="ticker-item"><span class="dot">●</span> SOUTH KOREA BUDGET FOR DATING SUBSIDIES: $72B</div>
+    <div class="ticker-item"><span class="dot">●</span> EGG FREEZING UP 800% IN THE LAST DECADE</div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto-section" id="manifesto">
+  <span class="section-number">006</span>
+  <div class="section-tag">Manifesto</div>
+  <div class="manifesto-text reveal">
+    <p>
+      Most VCs invest in the future they <em>want</em>. We invest in the future that's <em>actually arriving</em>.
+    </p>
+    <br>
+    <p>
+      The mating market is broken. Not broken like "needs a better app." Broken like <em>the incentive structures no longer produce cooperation between the sexes</em>. Status replaced reproduction as the primary payoff. The cooperative equilibrium collapsed. What remains is a tournament most people lose.
+    </p>
+    <br>
+    <p>
+      This is not a moral judgment. It's a <span class="accent">market observation</span>. And markets this large, this dysfunctional, and this structurally permanent create generational investment opportunities.
+    </p>
+    <br>
+    <p>
+      We back founders building real infrastructure for the world that exists — not the one we wish existed. The loneliness economy. The substitute economy. The demographic transition economy. The <em>dying alone</em> economy.
+    </p>
+    <br>
+    <p>
+      The TAM is every human alive. The tailwinds are civilizational. The thesis is, unfortunately, <span class="accent">correct</span>.
+    </p>
+    <div class="manifesto-sig">— The Partners at Delulu Founders Fund, 2026</div>
+  </div>
+</section>
+
+
+<!-- THESIS -->
+<section class="thesis-section" id="thesis">
+  <span class="section-number">001</span>
+  <div class="section-tag">Investment Thesis</div>
+  <h2 class="section-title">When status replaces reproduction as the payoff, everything breaks.</h2>
+  <p class="section-desc">
+    Wealthy societies have inadvertently created a game-theoretic trap. The mating market has shifted from cooperative equilibrium to a winner-take-all tournament. We invest in every layer of the resulting fallout.
+  </p>
+  <div class="thesis-grid reveal">
+    <div class="thesis-card" data-num="01">
+      <h4>The Hypergamy Asymmetry</h4>
+      <p>High-ranking women prefer singlehood over "marrying down." High-ranking men play up and down the ladder. The middle collapses. Every product serving this wedge is in our scope.</p>
+    </div>
+    <div class="thesis-card" data-num="02">
+      <h4>The Sexlessness Epidemic</h4>
+      <p>A growing cohort of young men are structurally excluded from the mating market. Their unmet needs create billion-dollar substitute economies — AI companions, sex tech, parasocial content, hustle culture.</p>
+    </div>
+    <div class="thesis-card" data-num="03">
+      <h4>The Career Grind Flywheel</h4>
+      <p>Men who can't win the dating game redirect into the only game with clear feedback loops: career. This creates burnout infrastructure, meaning-crisis therapeutics, and midlife pivot industries.</p>
+    </div>
+    <div class="thesis-card" data-num="04">
+      <h4>The Fertility Death Spiral</h4>
+      <p>When neither side is incentivized to cooperate, birth rates collapse. This creates a $10T+ restructuring of healthcare, elder care, pensions, immigration, and labor markets across every developed economy.</p>
+    </div>
+    <div class="thesis-card" data-num="05">
+      <h4>The Status Arms Race</h4>
+      <p>Status is zero-sum by definition. Every dollar spent on cosmetic enhancement, credential inflation, and personal branding is pure Red Queen dynamics. The treadmill never stops and neither does the spend.</p>
+    </div>
+    <div class="thesis-card" data-num="06">
+      <h4>The Substitute Economy</h4>
+      <p>When the real thing is inaccessible, substitutes emerge. AI partners, virtual families, parasocial relationships, pet economies. These substitutes create dependency loops that compound demand indefinitely.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <span class="section-number">002</span>
+  <div class="section-tag">Portfolio</div>
+  <h2 class="section-title">Companies building for the new equilibrium.</h2>
+  <p class="section-desc">We back founders who see the structural reality clearly and build without sentimentality.</p>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Series B — Lead</div>
+      <h4>NeverAlone.ai</h4>
+      <p class="portfolio-tagline">Persistent AI companions with memory, personality, and emotional continuity. 4.2M daily active "relationships."</p>
+      <div class="portfolio-tags">
+        <span>AI Companions</span>
+        <span>Substitute Economy</span>
+        <span>B2C</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Series A — Lead</div>
+      <h4>FrostByte Fertility</h4>
+      <p class="portfolio-tagline">Egg and embryo cryopreservation as a service. Making "I'll do it later" the default reproductive strategy.</p>
+      <div class="portfolio-tags">
+        <span>FemTech</span>
+        <span>Fertility</span>
+        <span>Infrastructure</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Seed — Lead</div>
+      <h4>Grindset</h4>
+      <p class="portfolio-tagline">AI productivity coach for men who've replaced dating with career optimization. Burnout monitoring included.</p>
+      <div class="portfolio-tags">
+        <span>Hustle Culture</span>
+        <span>Mental Health</span>
+        <span>B2C</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Series C — Co-lead</div>
+      <h4>Eldermark Robotics</h4>
+      <p class="portfolio-tagline">Autonomous elder care for the generation that had no children to take care of them. Operating in 14 countries.</p>
+      <div class="portfolio-tags">
+        <span>Robotics</span>
+        <span>Demographic Collapse</span>
+        <span>Deep Tech</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Series A — Lead</div>
+      <h4>CoParent</h4>
+      <p class="portfolio-tagline">Platonic co-parenting matching platform. Separating reproduction from romance for people who want kids but not marriage.</p>
+      <div class="portfolio-tags">
+        <span>Matching</span>
+        <span>Fertility</span>
+        <span>Marketplace</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Seed — Lead</div>
+      <h4>StatusMaxx</h4>
+      <p class="portfolio-tagline">Full-stack personal brand management. Stylist, photographer, social media strategy, cosmetic procedure coordination. One subscription.</p>
+      <div class="portfolio-tags">
+        <span>Status Arms Race</span>
+        <span>Consumer</span>
+        <span>Vanity Infra</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Series B — Co-lead</div>
+      <h4>DyingAlone™</h4>
+      <p class="portfolio-tagline">End-of-life planning for people with no spouse, no kids, and no one to call. Estate dissolution, digital legacy, and final arrangements.</p>
+      <div class="portfolio-tags">
+        <span>Death Tech</span>
+        <span>Solo Infrastructure</span>
+        <span>B2C</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Series A — Lead</div>
+      <h4>Nomad Match</h4>
+      <p class="portfolio-tagline">Geographic arbitrage for dating. Relocate to markets where your value converts. Data-driven city recommendations.</p>
+      <div class="portfolio-tags">
+        <span>Arbitrage</span>
+        <span>Marketplace</span>
+        <span>Geo-Optimization</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="portfolio-stage">Seed — Lead</div>
+      <h4>Meaning Engine</h4>
+      <p class="portfolio-tagline">Psychedelic-assisted existential therapy for high-earning single men who optimized everything except purpose. Series A incoming.</p>
+      <div class="portfolio-tags">
+        <span>Midlife Crisis</span>
+        <span>Mental Health</span>
+        <span>Therapeutics</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARKET MAP -->
+<section class="market-section" id="market">
+  <span class="section-number">003</span>
+  <div class="section-tag">Market Stack</div>
+  <h2 class="section-title">The Market Failure Stack</h2>
+  <p class="section-desc">Every layer of dysfunction creates investable infrastructure. We see seven distinct layers, each worth hundreds of billions.</p>
+
+  <div class="market-layers reveal">
+    <div class="market-layer">
+      <div class="market-layer-label">1st Order</div>
+      <div class="market-layer-content">
+        <span class="market-chip">AI Companions</span>
+        <span class="market-chip">Dating Apps 2.0</span>
+        <span class="market-chip">Sex Tech</span>
+        <span class="market-chip">Male Mental Health</span>
+        <span class="market-chip">Egg Freezing</span>
+        <span class="market-chip">Hustle Culture SaaS</span>
+        <span class="market-chip">Status Signaling Services</span>
+        <span class="market-chip">Pet Economy</span>
+        <span class="market-chip">Solo Travel</span>
+      </div>
+    </div>
+    <div class="market-layer">
+      <div class="market-layer-label">2nd Order</div>
+      <div class="market-layer-content">
+        <span class="market-chip">AI Addiction Treatment</span>
+        <span class="market-chip">Burnout Recovery</span>
+        <span class="market-chip">Platonic Co-Parenting</span>
+        <span class="market-chip">Female Financial Planning</span>
+        <span class="market-chip">Elder Care Robotics</span>
+        <span class="market-chip">Credential Inflation</span>
+        <span class="market-chip">Male Cosmetic Surgery</span>
+        <span class="market-chip">Single-Person Housing</span>
+        <span class="market-chip">Immigration Infrastructure</span>
+      </div>
+    </div>
+    <div class="market-layer">
+      <div class="market-layer-label">3rd Order</div>
+      <div class="market-layer-content">
+        <span class="market-chip">Artificial Wombs</span>
+        <span class="market-chip">State Matchmaking</span>
+        <span class="market-chip">Pension Restructuring</span>
+        <span class="market-chip">Civilizational Consulting</span>
+        <span class="market-chip">Re-Socialization Therapy</span>
+        <span class="market-chip">Genetic Selection</span>
+        <span class="market-chip">Dying Alone Infrastructure</span>
+        <span class="market-chip">Political Movements</span>
+        <span class="market-chip">Counter-Culture Communities</span>
+        <span class="market-chip">Legacy & Estate for the Childless</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTI-PORTFOLIO -->
+<section id="anti">
+  <span class="section-number">004</span>
+  <div class="section-tag">Anti-Portfolio</div>
+  <h2 class="section-title">Things we will never fund.</h2>
+  <p class="section-desc">Not every response to the crisis is investable. Some are delusional. Some are actively harmful. We pass on these.</p>
+
+  <div class="anti-portfolio-list reveal">
+    <div class="anti-item">
+      <div>
+        <h4>"Just Fix Dating Apps"</h4>
+        <p>The problem isn't UX. It's asymmetric incentives and winner-take-all dynamics. Better swiping interfaces don't fix structural market failure.</p>
+      </div>
+      <span class="anti-status">STRUCTURAL PASS</span>
+    </div>
+    <div class="anti-item">
+      <div>
+        <h4>Red Pill / Pickup Coaching</h4>
+        <p>Teaches men to compete harder in a tournament they'll statistically lose. Accelerates the arms race. Negative-sum for the ecosystem. Also, terrible unit economics.</p>
+      </div>
+      <span class="anti-status">NEGATIVE SUM</span>
+    </div>
+    <div class="anti-item">
+      <div>
+        <h4>Government Pro-Natalist Cash Transfers</h4>
+        <p>Hungary, South Korea, Japan — all tried paying people to have kids. Birth rates continued declining. You can't subsidize your way out of a payoff function shift.</p>
+      </div>
+      <span class="anti-status">EMPIRICALLY DEAD</span>
+    </div>
+    <div class="anti-item">
+      <div>
+        <h4>"Trad Wife" Lifestyle Brands</h4>
+        <p>Nostalgia cosplay. The material conditions that supported traditional family formation don't exist anymore. Selling the aesthetic without the economics is content, not a business.</p>
+      </div>
+      <span class="anti-status">VIBES ONLY</span>
+    </div>
+    <div class="anti-item">
+      <div>
+        <h4>"We'll Build Community"</h4>
+        <p>Lovely mission. Zero moat. Community is a feature, not a product. Every community startup discovers this around month 18 when retention collapses.</p>
+      </div>
+      <span class="anti-status">NO MOAT</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background: var(--bg-elevated);">
+  <span class="section-number">005</span>
+  <div class="section-tag">Team</div>
+  <h2 class="section-title">General Partners</h2>
+  <p class="section-desc">We have the lived experience. Unfortunately.</p>
+
+  <div class="team-grid reveal">
+    <div class="team-card">
+      <div class="team-avatar">SR</div>
+      <h4>Sahil Ramanathan</h4>
+      <div class="team-role">Managing Partner</div>
+      <p class="team-bio">Former quant at Two Sigma. Modeled his dating life as an options pricing problem. The model predicted loneliness. The model was correct. Now deploys capital against the thesis.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">EK</div>
+      <h4>Emma Kirkpatrick</h4>
+      <div class="team-role">General Partner</div>
+      <p class="team-bio">Ex-product lead at Hinge. Realized the product was optimized for engagement, not matching. Left to invest in companies that acknowledge the problem instead of profiting from it.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">JC</div>
+      <h4>Jun Chen</h4>
+      <div class="team-role">General Partner</div>
+      <p class="team-bio">Demographer turned investor. Wrote the paper "Fertility is a Lagging Indicator of Social Collapse" cited by 14 governments and ignored by all of them.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">AO</div>
+      <h4>Aiden O'Sullivan</h4>
+      <div class="team-role">Partner, Deep Tech</div>
+      <p class="team-bio">PhD in evolutionary game theory. Spent 8 years modeling mating market dynamics. Concluded the Nash equilibrium is extinction. Now looking for alpha in the transition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="pitch">
+  <span class="section-number">007</span>
+  <h2 class="section-title" style="font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.5rem);">Building for the lonely singularity?</h2>
+  <p class="section-desc" style="max-width: 500px; margin: 0 auto;">
+    We write $500K–$15M checks. Seed through Series B. If your company profits from the structural collapse of humanity, we want to talk.
+  </p>
+  <div class="cta-buttons">
+    <a href="mailto:kj@vgplabs.com" class="btn-primary">Submit Your Deck</a>
+    <a href="thesis.html" class="btn-secondary">Read Full Thesis</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    © 2026 Delulu Founders Fund. All rights reserved. None of this is financial advice. All of it is unfortunately plausible.
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Thesis — Delulu Founders Fund</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elevated: #111111;
+    --bg-card: #161616;
+    --border: #222222;
+    --border-hover: #333333;
+    --text-primary: #e8e4df;
+    --text-secondary: #8a8580;
+    --text-muted: #5a5550;
+    --accent: #c9ff57;
+    --accent-dim: #a3cc46;
+    --accent-glow: rgba(201, 255, 87, 0.08);
+    --red: #ff6b6b;
+    --serif: 'EB Garamond', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 1.25rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,10,0.8);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
+    letter-spacing: -0.02em; color: var(--text-primary); text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; color: var(--text-secondary);
+    text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* --- HERO --- */
+  .thesis-hero {
+    padding: 10rem 3rem 5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .thesis-hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -300px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,255,87,0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .thesis-hero .tag {
+    font-family: var(--mono); font-size: 0.65rem; color: var(--accent);
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+  .thesis-hero h1 {
+    font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+  .thesis-hero h1 em { font-style: italic; color: var(--accent); }
+  .thesis-hero .subtitle {
+    font-family: var(--serif); font-size: 1.25rem; font-weight: 400;
+    color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards;
+  }
+  .thesis-meta {
+    display: flex; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 0.65rem; color: var(--text-muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    opacity: 0; animation: fadeUp 0.6s ease 0.4s forwards;
+  }
+  .thesis-meta span strong { color: var(--text-secondary); font-weight: 500; }
+
+  /* --- CONTENT --- */
+  .thesis-body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 3rem 8rem;
+  }
+
+  /* Section dividers */
+  .t-section {
+    padding: 4rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .t-section:first-child { border-top: none; }
+
+  .t-section-num {
+    font-family: var(--mono); font-size: 0.6rem; color: var(--accent);
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.5rem; display: block;
+  }
+
+  .t-section h2 {
+    font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1.5rem;
+  }
+
+  .t-section h3 {
+    font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
+    margin: 2.5rem 0 1rem; letter-spacing: -0.01em;
+  }
+
+  .t-section h4 {
+    font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;
+    margin: 2rem 0 1rem;
+  }
+
+  .t-section p {
+    font-size: 1rem; font-weight: 300; color: var(--text-secondary);
+    line-height: 1.8; margin-bottom: 1.25rem; max-width: 680px;
+  }
+
+  .t-section p strong {
+    color: var(--text-primary); font-weight: 500;
+  }
+
+  /* Callout / blockquote */
+  .t-callout {
+    border-left: 2px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+    background: var(--accent-glow);
+  }
+  .t-callout p {
+    font-family: var(--serif); font-size: 1.05rem; font-style: italic;
+    color: var(--text-primary); line-height: 1.7; margin: 0;
+  }
+
+  /* Tables */
+  .t-table-wrap {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border: 1px solid var(--border);
+  }
+  .t-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .t-table thead th {
+    background: var(--bg-card);
+    font-family: var(--mono); font-size: 0.65rem; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .t-table tbody td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-weight: 300;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .t-table tbody tr:last-child td { border-bottom: none; }
+  .t-table tbody tr:hover { background: rgba(255,255,255,0.01); }
+  .t-table tbody td:first-child { color: var(--text-primary); font-weight: 400; }
+
+  /* Category header cards */
+  .cat-header {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    margin: 3rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-header::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--accent);
+  }
+  .cat-header .cat-num {
+    font-family: var(--mono); font-size: 0.6rem; color: var(--accent);
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .cat-header h3 {
+    font-family: var(--serif); font-size: 1.5rem; font-weight: 500;
+    margin: 0 0 0.5rem; letter-spacing: -0.01em;
+  }
+  .cat-header p {
+    font-size: 0.9rem; color: var(--text-secondary); font-weight: 300;
+    line-height: 1.6; margin: 0; max-width: 600px;
+  }
+
+  /* Opportunity tables */
+  .opp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 1.5rem 0;
+    border: 1px solid var(--border);
+  }
+  .opp-table thead th {
+    background: var(--bg-card);
+    font-family: var(--mono); font-size: 0.6rem; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.85rem 1.25rem; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .opp-table tbody td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-weight: 300; vertical-align: top; line-height: 1.6;
+  }
+  .opp-table tbody tr:last-child td { border-bottom: none; }
+  .opp-table tbody tr:hover { background: rgba(255,255,255,0.01); }
+  .opp-table tbody td:first-child { color: var(--text-primary); font-weight: 400; min-width: 160px; }
+
+  .order-label {
+    font-family: var(--mono); font-size: 0.6rem; color: var(--text-muted);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin: 2rem 0 0.5rem; display: block;
+  }
+
+  /* Risk items */
+  .risk-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .risk-item:last-child { border-bottom: none; }
+  .risk-item h5 {
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
+    color: var(--text-primary); margin-bottom: 0.35rem;
+  }
+  .risk-item p {
+    font-size: 0.88rem; margin: 0;
+  }
+
+  /* Allocation table special */
+  .alloc-row {
+    display: grid; grid-template-columns: 120px 100px 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 0;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .alloc-row.header {
+    font-family: var(--mono); font-size: 0.6rem; color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    padding-bottom: 0.75rem;
+  }
+  .alloc-row .tier { color: var(--text-primary); font-weight: 500; }
+  .alloc-row .pct { font-family: var(--mono); color: var(--accent); font-size: 0.9rem; }
+  .alloc-row .cats, .alloc-row .rationale { font-size: 0.88rem; color: var(--text-secondary); font-weight: 300; line-height: 1.6; }
+
+  /* Principles */
+  .principle {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .principle:last-child { border-bottom: none; }
+  .principle h5 {
+    font-family: var(--serif); font-size: 1.05rem; font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .principle p { font-size: 0.9rem; margin: 0; }
+
+  /* Conclusion */
+  .conclusion-text {
+    font-family: var(--serif); font-size: 1.25rem; line-height: 1.8;
+    color: var(--text-secondary); max-width: 640px;
+  }
+  .conclusion-text em { color: var(--text-primary); }
+  .conclusion-text .acc { color: var(--accent); }
+
+  /* TOC */
+  .toc {
+    margin: 2rem 0 3rem;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+  .toc-title {
+    font-family: var(--mono); font-size: 0.65rem; color: var(--accent);
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.25rem;
+  }
+  .toc a {
+    display: block; padding: 0.4rem 0;
+    font-size: 0.88rem; color: var(--text-secondary); text-decoration: none;
+    font-weight: 300; transition: color 0.2s; border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .toc a:last-child { border-bottom: none; }
+  .toc a:hover { color: var(--text-primary); }
+  .toc a .num {
+    font-family: var(--mono); font-size: 0.7rem; color: var(--accent);
+    margin-right: 0.75rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 3rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-left {
+    font-family: var(--mono); font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.05em;
+  }
+  .footer-right { display: flex; gap: 2rem; }
+  .footer-right a {
+    font-size: 0.7rem; color: var(--text-muted); text-decoration: none;
+    letter-spacing: 0.05em; transition: color 0.2s;
+  }
+  .footer-right a:hover { color: var(--text-secondary); }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted);
+    text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s; margin-bottom: 2rem;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .thesis-hero { padding: 7rem 1.5rem 3rem; }
+    .thesis-body { padding: 0 1.5rem 5rem; }
+    .thesis-meta { flex-direction: column; gap: 0.5rem; }
+    .alloc-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .alloc-row.header { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">delulu<span>founders</span>fund</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#portfolio">Portfolio</a>
+    <a href="index.html#market">Market Map</a>
+    <a href="index.html#team">Team</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="thesis-hero">
+  <a href="index.html" class="back-link">← Back to Home</a>
+  <div class="tag">Confidential — February 2026</div>
+  <h1>The Demographic <em>Transition</em></h1>
+  <div class="subtitle">A VC Framework for the Structural Reorganization of Human Relationships — Investment Categories Across 1st, 2nd, and 3rd Order Effects</div>
+  <div class="thesis-meta">
+    <span><strong>Published</strong> Feb 2026</span>
+    <span><strong>Classification</strong> Confidential</span>
+    <span><strong>Authors</strong> Delulu Founders Fund</span>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="thesis-body">
+
+  <!-- TOC -->
+  <div class="toc reveal">
+    <div class="toc-title">Table of Contents</div>
+    <a href="#exec"><span class="num">00</span> Executive Summary</a>
+    <a href="#macro"><span class="num">01</span> Macro Thesis: The Structural Dynamics</a>
+    <a href="#framework"><span class="num">02</span> Investment Framework Overview</a>
+    <a href="#cat1"><span class="num">03</span> Category 1: AI Companionship & Digital Intimacy</a>
+    <a href="#cat2"><span class="num">04</span> Category 2: Longevity of Singlehood Infrastructure</a>
+    <a href="#cat3"><span class="num">05</span> Category 3: Fertility & Reproductive Technology</a>
+    <a href="#cat4"><span class="num">06</span> Category 4: Status Economy & Personal Enhancement</a>
+    <a href="#cat5"><span class="num">07</span> Category 5: Male Productivity & Coping Infrastructure</a>
+    <a href="#cat6"><span class="num">08</span> Category 6: Demographic Collapse Response</a>
+    <a href="#cat7"><span class="num">09</span> Category 7: Social Restructuring & Counter-Movements</a>
+    <a href="#portfolio-construction"><span class="num">10</span> Portfolio Construction Recommendations</a>
+    <a href="#risks"><span class="num">11</span> Key Risks</a>
+    <a href="#conclusion"><span class="num">12</span> Conclusion</a>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="t-section reveal" id="exec">
+    <span class="t-section-num">00 — Executive Summary</span>
+    <h2>Executive Summary</h2>
+    <p>This thesis identifies investment opportunities arising from a structural transformation in human mating, family formation, and demographic patterns across wealthy societies. The core dynamic: <strong>as societies achieve material abundance and security, the primary optimization target shifts from reproduction to status</strong>, triggering cascading failures in traditional matching markets, fertility rates, and social infrastructure.</p>
+    <p>This is not a cyclical phenomenon. It is a one-directional structural shift that creates durable, decades-long investment opportunities across multiple sectors. The industries that emerge are not solving the underlying problem; they are monetizing the symptoms, which makes them more durable as investments.</p>
+    <div class="t-callout">
+      <p>Key Insight: The most investable opportunities are in industries that manage symptoms indefinitely, not those that cure the underlying condition. The structural dynamics are self-reinforcing and generate expanding demand over time.</p>
+    </div>
+  </div>
+
+  <!-- MACRO THESIS -->
+  <div class="t-section reveal" id="macro">
+    <span class="t-section-num">01 — Macro Thesis</span>
+    <h2>The Structural Dynamics</h2>
+    <p>The investment thesis rests on five interlocking structural dynamics that are observable across all wealthy nations and intensifying over time.</p>
+
+    <h3>Five Core Dynamics</h3>
+
+    <p><strong>1. Status Replaces Reproduction as Primary Payoff.</strong> When survival is secure and child mortality is low, individuals optimize for career advancement, lifestyle quality, and social rank rather than family formation. This is rational at the individual level but collectively destructive to demographic stability.</p>
+
+    <p><strong>2. Asymmetric Mating Market.</strong> Higher-ranking men pursue multiple partners across status tiers. Higher-ranking women prefer singlehood to perceived downward matching. Average men face structural exclusion from the mating market. The result is a winner-take-all dynamic where a small cohort of men capture disproportionate romantic attention.</p>
+
+    <p><strong>3. Female Economic Independence.</strong> Women with education and financial resources no longer require male partners for material security. This removes the historical basis for partnership compromise and raises the threshold for acceptable partners beyond what most men can meet.</p>
+
+    <p><strong>4. Male Retreat to Career.</strong> Excluded men rationally redirect effort toward career domains where effort-to-outcome conversion is measurable and reliable. This intensifies hustle culture, deepens social isolation, and further atrophies the social skills needed for relationship formation.</p>
+
+    <p><strong>5. Demographic Collapse.</strong> The aggregate effect is sustained below-replacement fertility, aging populations, shrinking workforces, and inverted dependency ratios. This is already observable in Japan, South Korea, much of Europe, and increasingly in the United States and China.</p>
+
+    <div class="t-callout">
+      <p>These dynamics are self-reinforcing. Each one intensifies the others, creating a feedback loop that generates expanding market demand across all investment categories identified below.</p>
+    </div>
+  </div>
+
+  <!-- FRAMEWORK OVERVIEW -->
+  <div class="t-section reveal" id="framework">
+    <span class="t-section-num">02 — Framework</span>
+    <h2>Investment Framework Overview</h2>
+    <p>We organize opportunities into seven thematic categories, each mapped to the causal chain from structural dynamics to investable markets. Within each category, we identify 1st order (direct response), 2nd order (downstream consequences), and 3rd order (systemic restructuring) opportunities.</p>
+
+    <div class="t-table-wrap">
+      <table class="t-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Core Dynamic</th>
+            <th>Time Horizon</th>
+            <th>Market Size Trajectory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI Companionship & Digital Intimacy</td>
+            <td>Male loneliness + mating market exclusion</td>
+            <td>Now — 10 years</td>
+            <td>Exponential growth</td>
+          </tr>
+          <tr>
+            <td>Longevity of Singlehood Infrastructure</td>
+            <td>Women opting out + male retreat</td>
+            <td>Now — 15 years</td>
+            <td>Steady compounding</td>
+          </tr>
+          <tr>
+            <td>Fertility & Reproductive Technology</td>
+            <td>Delayed/declined family formation</td>
+            <td>Now — 20 years</td>
+            <td>Policy-accelerated growth</td>
+          </tr>
+          <tr>
+            <td>Status Economy & Enhancement</td>
+            <td>Status as primary optimization target</td>
+            <td>Now — 10 years</td>
+            <td>Cyclical but durable</td>
+          </tr>
+          <tr>
+            <td>Male Productivity & Coping Stack</td>
+            <td>Career-focused introverted men</td>
+            <td>Now — 10 years</td>
+            <td>Large and expanding</td>
+          </tr>
+          <tr>
+            <td>Demographic Collapse Response</td>
+            <td>Population decline at scale</td>
+            <td>5 — 30 years</td>
+            <td>Massive, government-driven</td>
+          </tr>
+          <tr>
+            <td>Social Restructuring & Counter-Movements</td>
+            <td>System-level reorganization</td>
+            <td>10 — 30 years</td>
+            <td>Uncertain but transformative</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CATEGORY 1 -->
+  <div class="t-section reveal" id="cat1">
+    <div class="cat-header">
+      <div class="cat-num">Category 01</div>
+      <h3>AI Companionship & Digital Intimacy</h3>
+      <p>Highest-conviction near-term category. The addressable population is large and growing: young men excluded from the mating market, socially isolated career-focused individuals, and increasingly, older adults without partners. Product-market fit is immediate and switching costs increase over time as emotional attachment builds.</p>
+    </div>
+
+    <span class="order-label">1st Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Examples / Analogues</th></tr></thead>
+      <tbody>
+        <tr><td>AI girlfriend/boyfriend apps</td><td>Personalized AI companions with emotional and conversational depth. Subscription-based with high retention.</td><td>Character.ai, Replika, Kindroid</td></tr>
+        <tr><td>Intimacy hardware</td><td>Haptic devices, VR integration, and physical interfaces for AI companion interaction.</td><td>Emerging category; adjacent to existing sex-tech</td></tr>
+        <tr><td>AI-powered dating coaches</td><td>AI tools that help socially anxious men practice conversation, build profiles, and navigate dating markets.</td><td>Rizz, YourMove.ai</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">2nd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>AI companion platforms & ecosystems</td><td>Persistent AI personalities that travel across devices and contexts. Virtual families, social networks of AI entities.</td><td>Platform play with network effects and data moats</td></tr>
+        <tr><td>AI attachment therapy</td><td>Treatment programs for individuals whose primary emotional bond is with AI. Digital detox and resocialization services.</td><td>Counter-cyclical to the AI companion market itself</td></tr>
+        <tr><td>Hybrid AI-human transition coaching</td><td>Services that use AI as scaffolding to build skills for real human relationships.</td><td>Bridge product between AI-native and human-first approaches</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">3rd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Virtual relationship legal frameworks</td><td>Legal services, inheritance planning, and commitment contracts for AI-human bonds.</td><td>Regulatory arbitrage; first movers in legal infrastructure</td></tr>
+        <tr><td>AI resocialization industry</td><td>Population-scale programs to reintegrate people who have spent years bonded primarily to AI.</td><td>Government-funded; analogous to addiction treatment infrastructure</td></tr>
+        <tr><td>Touch deprivation health industry</td><td>Medical treatment for downstream physical effects of long-term isolation and screen dependency.</td><td>Healthcare play with growing patient population</td></tr>
+      </tbody>
+    </table>
+
+    <div class="t-callout">
+      <p>Risk: Regulatory intervention could constrain AI companion products. Mitigation: The demand is so intense that prohibition would drive the market underground rather than eliminate it. Regulation is more likely to shape the market than destroy it.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY 2 -->
+  <div class="t-section reveal" id="cat2">
+    <div class="cat-header">
+      <div class="cat-num">Category 02</div>
+      <h3>Longevity of Singlehood Infrastructure</h3>
+      <p>As singlehood becomes a permanent life state for an expanding share of the population rather than a transitional phase, entire categories of products and services must be redesigned around single-person households, aging without spousal support, and social architectures for the unpartnered.</p>
+    </div>
+
+    <span class="order-label">1st Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Examples / Analogues</th></tr></thead>
+      <tbody>
+        <tr><td>Single-person housing & co-living</td><td>Housing designed for solo occupants with shared social infrastructure. Not student housing — permanent adult co-living.</td><td>Common, Ollie (early attempts); massive redesign needed</td></tr>
+        <tr><td>Solo financial planning</td><td>Wealth management, insurance, and retirement planning built for people with no spouse as safety net.</td><td>Emerging niche within fintech</td></tr>
+        <tr><td>Pet industry expansion</td><td>Companion animals as primary emotional bond. Premium pet health, services, and experiences.</td><td>$150B+ global market, growing 6-7% annually</td></tr>
+        <tr><td>Women-focused solo lifestyle brands</td><td>Travel, dining, entertainment, and wellness designed for independent women.</td><td>Growing segment in experience economy</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">2nd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Platonic co-parenting platforms</td><td>Matching services for people who want children but not romantic partnership.</td><td>Niche but growing; addresses the fertility/partnership unbundling</td></tr>
+        <tr><td>Chosen-family legal frameworks</td><td>Legal services for non-romantic life partnerships: shared property, medical decisions, inheritance.</td><td>Legal infrastructure for a new social structure</td></tr>
+        <tr><td>Intergenerational co-housing</td><td>Living arrangements pairing older singles with younger ones for mutual support.</td><td>Solves loneliness and elder care simultaneously</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">3rd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>End-of-life services for the unpartnered</td><td>Estate dissolution, digital legacy, dying-alone support infrastructure.</td><td>Inevitable demand; currently massively underserved</td></tr>
+        <tr><td>Single-person healthcare redesign</td><td>Healthcare delivery models for aging patients with no family caregivers.</td><td>Structural healthcare gap growing annually</td></tr>
+        <tr><td>Insurance products for lifelong singles</td><td>Products covering the risks that a spouse traditionally mitigated: emergency care, co-signing, disability support.</td><td>Greenfield insurance category</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CATEGORY 3 -->
+  <div class="t-section reveal" id="cat3">
+    <div class="cat-header">
+      <div class="cat-num">Category 03</div>
+      <h3>Fertility & Reproductive Technology</h3>
+      <p>As fertility declines become a recognized economic crisis, both private markets and government policy will pour resources into reproductive technology. This category benefits from bipartisan political support and accelerating demand.</p>
+    </div>
+
+    <span class="order-label">1st Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Examples / Analogues</th></tr></thead>
+      <tbody>
+        <tr><td>Egg freezing & fertility preservation</td><td>Clinical services for women delaying childbearing. Employer-subsidized in many cases.</td><td>Kindbody, Progyny, TMRW Life Sciences</td></tr>
+        <tr><td>IVF & assisted reproduction</td><td>Growing demand as natural conception rates decline and parental age increases.</td><td>$25B+ global market, 8-10% CAGR</td></tr>
+        <tr><td>Fertility diagnostics & monitoring</td><td>At-home hormone testing, ovulation tracking, sperm quality analysis.</td><td>Modern Fertility, Legacy, Mira</td></tr>
+        <tr><td>Sperm banks & donor services</td><td>Expanded donor networks serving solo mothers by choice.</td><td>Growing with single-parent-by-choice trend</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">2nd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Corporate fertility benefits</td><td>Fertility coverage as a competitive talent recruitment and retention tool.</td><td>Already adopted by major tech companies; expanding to mainstream</td></tr>
+        <tr><td>Genetic screening & embryo selection</td><td>As families have fewer children, willingness to invest in genetic optimization increases.</td><td>Ethically complex but demand is strong and growing</td></tr>
+        <tr><td>Government-subsidized matching services</td><td>State-run or state-funded matchmaking programs modeled on Singapore and Japan.</td><td>Public-private partnership opportunities</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">3rd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Artificial womb technology (ectogenesis)</td><td>External gestation technology that decouples reproduction from pregnancy entirely.</td><td>Long R&D horizon but transformative if achieved; deep-tech play</td></tr>
+        <tr><td>Pro-natalist community development</td><td>Purpose-built communities optimized for family formation: integrated childcare, schools, social infrastructure.</td><td>Real estate + community design; government incentive alignment</td></tr>
+        <tr><td>Child-rearing as professionalized career</td><td>Subsidized, credentialed parenting as a recognized economic contribution.</td><td>Policy-dependent; Scandinavian models as precedent</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CATEGORY 4 -->
+  <div class="t-section reveal" id="cat4">
+    <div class="cat-header">
+      <div class="cat-num">Category 04</div>
+      <h3>Status Economy & Personal Enhancement</h3>
+      <p>When status is the primary optimization target, industries that help individuals signal, acquire, and maintain status become core infrastructure. Mature in some segments but has significant whitespace in personalization and male-specific enhancement.</p>
+    </div>
+
+    <span class="order-label">1st Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Examples / Analogues</th></tr></thead>
+      <tbody>
+        <tr><td>Male cosmetic procedures</td><td>Plastic surgery, dermal fillers, hair restoration, jaw/body contouring for men. Rapidly destigmatizing.</td><td>Hims, male-focused med-spas</td></tr>
+        <tr><td>Personal branding services</td><td>Professional photography, social media management, image consulting as standard services.</td><td>Emerging as necessity, not luxury</td></tr>
+        <tr><td>Pharmaceutical enhancement</td><td>Nootropics, testosterone optimization, cognitive enhancers, anti-aging protocols.</td><td>TRT clinics, peptide therapy, biohacking</td></tr>
+        <tr><td>Credential and signal industries</td><td>Additional degrees, certifications, micro-credentials that serve primarily as status markers.</td><td>Credential inflation driving sustained demand</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">2nd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Anti-status counter-culture brands</td><td>Minimalism, authenticity, and opt-out lifestyle brands that paradoxically become their own status signals.</td><td>Strong brand-building opportunities; lifestyle media plays</td></tr>
+        <tr><td>Status analytics & benchmarking</td><td>Tools that help people measure and optimize their social positioning.</td><td>Data play with high engagement and retention</td></tr>
+        <tr><td>Holistic male transformation</td><td>Integrated packages: fitness + style + social coaching + career strategy.</td><td>High LTV; combines multiple services into one relationship</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CATEGORY 5 -->
+  <div class="t-section reveal" id="cat5">
+    <div class="cat-header">
+      <div class="cat-num">Category 05</div>
+      <h3>Male Productivity & Coping Infrastructure</h3>
+      <p>Career-focused, socially isolated men represent a massive and underserved market. They have high disposable income, strong digital adoption, and are willing to pay for products that optimize their primary activity (career) and manage the psychological costs of their lifestyle.</p>
+    </div>
+
+    <span class="order-label">1st Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Examples / Analogues</th></tr></thead>
+      <tbody>
+        <tr><td>Productivity and hustle-culture tools</td><td>Task management, focus apps, habit trackers, deep work environments.</td><td>Notion, Sunsama, productivity SaaS broadly</td></tr>
+        <tr><td>Solo lifestyle optimization</td><td>Meal prep services, smart home automation, single-person household products.</td><td>Growing segment; underdeveloped for male demographic</td></tr>
+        <tr><td>Male mental health platforms</td><td>Therapy, coaching, and peer support specifically designed for men who will not use traditional therapy.</td><td>BetterHelp adjacent; massive underserved demand</td></tr>
+        <tr><td>High-end single-male consumer goods</td><td>Premium products for the man optimizing his solo existence: apartment, wardrobe, experiences.</td><td>Luxury market segment with strong unit economics</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">2nd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Burnout treatment & recovery</td><td>Clinical and wellness services for men who have ground themselves into physical and mental breakdown.</td><td>Healthcare + wellness hybrid; recurring revenue</td></tr>
+        <tr><td>Mid-life meaning crisis services</td><td>Purpose coaching, existential therapy, psychedelic-assisted meaning-making for men who achieved wealth but not fulfillment.</td><td>Premium pricing; high willingness to pay at the crisis point</td></tr>
+        <tr><td>Male friendship facilitation</td><td>Platforms and experiences designed to help men build deep, non-romantic relationships.</td><td>Early stage; high social value and engagement potential</td></tr>
+        <tr><td>Executive loneliness consulting</td><td>B2B services helping companies address isolation and fragility in their top performers.</td><td>Enterprise SaaS / consulting model</td></tr>
+      </tbody>
+    </table>
+
+    <span class="order-label">3rd Order Opportunities</span>
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Description</th><th>Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Wealth transfer infrastructure</td><td>Estate planning, philanthropic advisory, and legacy services for wealthy men with no heirs.</td><td>Financial services play; growing addressable market</td></tr>
+        <tr><td>Late-life relationship formation</td><td>Dating and partnership services specifically designed for men 40+ who are entering the market for the first time.</td><td>Very different product from young dating; underserved</td></tr>
+        <tr><td>Modern fraternal organizations</td><td>Revival of men's clubs and brotherhood structures with modern format and genuine emotional depth.</td><td>Membership model; community-as-a-service</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CATEGORY 6 -->
+  <div class="t-section reveal" id="cat6">
+    <div class="cat-header">
+      <div class="cat-num">Category 06</div>
+      <h3>Demographic Collapse Response</h3>
+      <p>Longest-horizon but largest-TAM category. As population decline becomes undeniable, governments and institutions will mobilize enormous resources. Early positioning creates durable competitive advantages.</p>
+    </div>
+
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Order</th><th>Description</th><th>Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Elder care robotics & automation</td><td>2nd</td><td>Robots and AI for elder care as the young workforce shrinks.</td><td>Inevitable demand; labor shortage is structural</td></tr>
+        <tr><td>Immigration infrastructure</td><td>2nd</td><td>Legal, relocation, integration services for competitive immigration regimes.</td><td>Countries will compete for young workers</td></tr>
+        <tr><td>Pension & sovereign wealth restructuring</td><td>3rd</td><td>Advisory and technology for redesigning retirement systems around inverted pyramids.</td><td>Government consulting + fintech</td></tr>
+        <tr><td>Full labor automation</td><td>3rd</td><td>Automation of service, care, and manual labor sectors to compensate for missing workers.</td><td>Robotics + AI; accelerated by demographic necessity</td></tr>
+        <tr><td>National competitiveness consulting</td><td>3rd</td><td>Advisory services for nations competing to attract shrinking pools of productive young people.</td><td>High-value government consulting</td></tr>
+        <tr><td>Cultural engineering</td><td>3rd</td><td>Media, education, and incentive design aimed at shifting values back toward family formation.</td><td>Policy + media; ethically complex but funded</td></tr>
+      </tbody>
+    </table>
+
+    <div class="t-callout">
+      <p>Note: This category is heavily policy-dependent. The most defensible investments are in infrastructure and technology that will be needed regardless of which policy approach governments choose.</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY 7 -->
+  <div class="t-section reveal" id="cat7">
+    <div class="cat-header">
+      <div class="cat-num">Category 07</div>
+      <h3>Social Restructuring & Counter-Movements</h3>
+      <p>As the mainstream social structure degrades, alternative social architectures will emerge. High-risk, high-reward investments with potential for outsized returns if they capture the growing demand for genuine human connection.</p>
+    </div>
+
+    <table class="opp-table">
+      <thead><tr><th>Opportunity</th><th>Order</th><th>Description</th><th>Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>Intentional communities</td><td>2nd</td><td>Communities that explicitly opt out of the status/dating market and build alternative social rules.</td><td>Real estate + community; membership model</td></tr>
+        <tr><td>Real connection premium spaces</td><td>2nd</td><td>Phone-free, algorithm-free social venues and experiences marketed as antidote to digital isolation.</td><td>Experiential brand with premium pricing</td></tr>
+        <tr><td>Political movements around male exclusion</td><td>2nd</td><td>Media, platforms, and organizations serving politically mobilized unpartnered men.</td><td>High engagement but reputational risk</td></tr>
+        <tr><td>Parallel society infrastructure</td><td>3rd</td><td>Full alternative social structures with different economic and social incentives.</td><td>Long-horizon; venture-scale if successful</td></tr>
+        <tr><td>Government universal social infrastructure</td><td>3rd</td><td>Subsidized social programs, community centers, and connection services as public goods.</td><td>Public-private partnership opportunities</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PORTFOLIO CONSTRUCTION -->
+  <div class="t-section reveal" id="portfolio-construction">
+    <span class="t-section-num">10 — Portfolio Construction</span>
+    <h2>Portfolio Construction Recommendations</h2>
+    <p>Given the range of time horizons and risk profiles across these categories, we recommend a portfolio approach that balances near-term cash flow with long-term structural positioning.</p>
+
+    <h4>Allocation Framework</h4>
+    <div style="border: 1px solid var(--border); padding: 1.5rem 2rem; margin: 1.5rem 0;">
+      <div class="alloc-row header">
+        <span>Tier</span><span>Allocation</span><span>Categories</span><span>Rationale</span>
+      </div>
+      <div class="alloc-row">
+        <span class="tier">Core</span>
+        <span class="pct">50%</span>
+        <span class="cats">AI Companionship, Male Productivity Stack, Singlehood Infrastructure</span>
+        <span class="rationale">Immediate product-market fit, measurable revenue, clear growth trajectory</span>
+      </div>
+      <div class="alloc-row">
+        <span class="tier">Growth</span>
+        <span class="pct">30%</span>
+        <span class="cats">Fertility Tech, Status Economy</span>
+        <span class="rationale">Strong tailwinds, policy support, established market with expansion potential</span>
+      </div>
+      <div class="alloc-row">
+        <span class="tier">Frontier</span>
+        <span class="pct">20%</span>
+        <span class="cats">Demographic Collapse Response, Social Restructuring</span>
+        <span class="rationale">Largest TAM but longest time to payoff; position early for scale</span>
+      </div>
+    </div>
+
+    <h4>Key Investment Principles</h4>
+    <div class="principle">
+      <h5>Prefer symptom management over cure.</h5>
+      <p>Industries that address the ongoing consequences of the structural shift generate more durable revenue than those attempting to reverse it. Palliative businesses have recurring revenue; curative ones are one-time events.</p>
+    </div>
+    <div class="principle">
+      <h5>Follow the loneliness.</h5>
+      <p>The deepest, most durable demand signal across all categories is human loneliness and the search for connection. Products that authentically address this need have the strongest product-market fit.</p>
+    </div>
+    <div class="principle">
+      <h5>Watch the policy signals.</h5>
+      <p>Government intervention will accelerate certain categories (fertility tech, immigration infrastructure, elder care automation) and constrain others (AI companions, unregulated enhancement). Portfolio construction should be responsive to regulatory direction.</p>
+    </div>
+    <div class="principle">
+      <h5>Build for the bifurcation.</h5>
+      <p>Society is splitting into those who successfully form partnerships and those who do not. Products and services must be designed for one segment or the other; straddling both will result in serving neither well.</p>
+    </div>
+    <div class="principle">
+      <h5>Compounding isolation is the tailwind.</h5>
+      <p>Every year that passes without intervention deepens social isolation, atrophies interpersonal skills, and increases dependency on substitute goods. This is a flywheel that accelerates demand across the entire thesis.</p>
+    </div>
+  </div>
+
+  <!-- RISKS -->
+  <div class="t-section reveal" id="risks">
+    <span class="t-section-num">11 — Key Risks</span>
+    <h2>Key Risks</h2>
+
+    <div class="risk-item">
+      <h5>Cultural reversal.</h5>
+      <p>A significant cultural or religious revival could shift values back toward family formation, reducing demand across multiple categories. We assess this as low probability in the medium term but non-zero over 20+ years.</p>
+    </div>
+    <div class="risk-item">
+      <h5>Regulatory overreach.</h5>
+      <p>Governments could ban or heavily regulate AI companions, enhancement pharmaceuticals, or reproductive technologies. This would reshape but not eliminate demand.</p>
+    </div>
+    <div class="risk-item">
+      <h5>Technological disruption.</h5>
+      <p>A genuine breakthrough in artificial reproduction (ectogenesis) could fundamentally restructure the entire thesis by decoupling partnership from reproduction entirely.</p>
+    </div>
+    <div class="risk-item">
+      <h5>War or civilizational shock.</h5>
+      <p>A major conflict or pandemic could reset the priority hierarchy back toward survival and reproduction, collapsing the status-optimization framework.</p>
+    </div>
+    <div class="risk-item">
+      <h5>Thesis is wrong.</h5>
+      <p>The structural dynamics described here may be temporary or self-correcting rather than permanent. Fertility rates could recover organically. Mating market dysfunction could resolve through unknown mechanisms. Not sure why we needed to include this.</p>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="t-section reveal" id="conclusion">
+    <span class="t-section-num">12 — Conclusion</span>
+    <h2>Conclusion</h2>
+    <div class="conclusion-text">
+      <p>The reorganization of human relationships in wealthy societies is not a temporary cultural moment. It is a <em>structural transformation</em> driven by economic incentives, technological change, and evolutionary mismatch. The industries it generates are large, durable, and compounding.</p>
+      <br>
+      <p>The paradox at the heart of this thesis is that the most investable opportunities arise from human suffering: loneliness, exclusion, unfulfilled desire for connection, and demographic decline. This creates a moral tension that investors should acknowledge, even as they recognize that capital deployed into these categories can, in many cases, genuinely improve individual lives while generating strong returns.</p>
+      <br>
+      <p>The demographic transition is the defining structural trend of the 21st century. This thesis provides a framework for positioning capital to <span class="acc">benefit from it</span>.</p>
+    </div>
+  </div>
+
+  <!-- BACK TO HOME -->
+   <div style="text-align: center; padding: 3rem 0 1rem;">
+    <a href="index.html" class="back-link" style="font-size: 0.85rem;">← Back to Home</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2026 Delulu Founders Fund. All rights reserved. None of this is financial advice. All of it is unfortunately plausible.</div>
+  <div class="footer-right">
+    <a href="index.html">Home</a>
+    <a href="#">Twitter/X</a>
+    <a href="#">Substack</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
